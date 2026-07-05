@@ -1,10 +1,9 @@
 package com.joserodriguezdeveloper.usuarios.dto.rol;
 
-
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -14,5 +13,6 @@ public class UserDTO {
     private String nombre;
     private String email;
     private String nombreRol;
+    private LocalDateTime fecharegistro;
 
 }

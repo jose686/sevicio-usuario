@@ -1,3 +1,6 @@
 package com.joserodriguezdeveloper.usuarios.dto;
 
-public record RegisterResponse(Long id, String username) {}
+import java.time.LocalDateTime;
+
+public record RegisterResponse(Long id, String username, LocalDateTime fecharegistro) {
+}

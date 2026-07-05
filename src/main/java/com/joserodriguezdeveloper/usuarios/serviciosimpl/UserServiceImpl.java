@@ -27,12 +27,12 @@ public class UserServiceImpl implements IUserService {
     private final PasswordEncoder passwordEncoder;
 
     @Autowired
-    public UserServiceImpl(UserRepository userRepository, RolesRepository rolesRepository, PasswordEncoder passwordEncoder) {
+    public UserServiceImpl(UserRepository userRepository, RolesRepository rolesRepository,
+            PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.rolesRepository = rolesRepository;
         this.passwordEncoder = passwordEncoder;
     }
-
 
     @Override
     public List<UserDTO> listarUsuarios() {
@@ -46,8 +46,8 @@ public class UserServiceImpl implements IUserService {
                             user.getId(),
                             user.getUsername(),
                             user.getEmail(),
-                            nombresDeRoles.isEmpty() ? "SIN_ROL" : nombresDeRoles
-                    );
+                            nombresDeRoles.isEmpty() ? "SIN_ROL" : nombresDeRoles,
+                            user.getFecharegistro());
                 })
                 .collect(Collectors.toList());
     }
@@ -88,10 +88,8 @@ public class UserServiceImpl implements IUserService {
         u.setRoles(roles);
         User saved = userRepository.save(u);
 
-        return new RegisterResponse(saved.getId(), saved.getUsername());
+        return new RegisterResponse(saved.getId(), saved.getUsername(), saved.getFecharegistro());
     }
-
-
 
     @Override
     public User cambiarEmail(String emailActual, String nuevoEmail) {
@@ -133,6 +131,6 @@ public class UserServiceImpl implements IUserService {
         }
 
         User saved = userRepository.save(u);
-        return new RegisterResponse(saved.getId(), saved.getUsername());
+        return new RegisterResponse(saved.getId(), saved.getUsername(), saved.getFecharegistro());
     }
 }
